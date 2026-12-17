@@ -95,6 +95,21 @@ And from the command line:
    more about how to handle files in parameters.
 ```
 
+### Optional arguments before a variadic argument
+
+Click raises a `TypeError` if an optional argument comes before a required
+variadic argument (`nargs=-1, required=True`). For example, given
+`weather [UNIT] CITIES...`, should `weather Paris London` treat `Paris`
+as the unit or as the first of two cities?
+
+If both arguments are optional, Click allows this order, but use it
+sparingly. The first value always goes to `UNIT`, so you can't pass
+cities while leaving the unit at its default.
+
+Use an option such as `--unit` instead. Then `weather Paris London`
+uses the default unit for both cities, and `weather --unit kelvin Paris`
+sets the unit explicitly.
+
 ## Argument Escape Sequences
 
 If you want to process arguments that look like options, like a file
